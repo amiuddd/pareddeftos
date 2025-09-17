@@ -15,7 +15,7 @@
       overflow: hidden;
       background: black url('fotos/fondo.jpg') no-repeat center center fixed;
       background-size: cover;
-      font-family: 'Segoe UI', 'Brush Script MT', cursive, sans-serif;
+      font-family: 'Arial', 'Helvetica', sans-serif;
       touch-action: manipulation;
       width: 100vw;
       height: 100vh;
@@ -40,22 +40,22 @@
       will-change: transform;
     }
     .floating-text {
-      color: #000000;
-      font-size: 5vw;
+      color: #ffffff;
+      font-size: 6vw;
       font-weight: bold;
       text-shadow: 
-        1px 1px 1px rgba(255,255,255,0.8),
-        -1px -1px 1px rgba(255,255,255,0.8);
-      filter: drop-shadow(0 0 2px rgba(0,0,0,0.3));
+        2px 2px 4px rgba(0, 0, 0, 0.8),
+        0 0 10px rgba(255, 0, 0, 0.5);
       font-style: italic;
       letter-spacing: 1px;
-      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><text x="10" y="50" font-family="Brush Script MT" font-size="30" fill="black">a</text></svg>') 0 0 repeat;
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      text-stroke: 0.5px #000;
-      -webkit-text-stroke: 0.5px #000;
+      padding: 2vw;
+      border-radius: 3vw;
+      background: linear-gradient(45deg, rgba(255, 0, 0, 0.7), rgba(255, 105, 180, 0.7));
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
       z-index: 2;
+      transform: translateZ(0);
+      -webkit-transform: translateZ(0);
     }
     .heart {
       width: 10vw;
@@ -64,7 +64,7 @@
       min-height: 40px;
       background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="red" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>') no-repeat center center;
       background-size: contain;
-      filter: drop-shadow(0 0 2px rgba(0,0,0,0.5));
+      filter: drop-shadow(0 0 5px rgba(255, 0, 0, 0.8));
       z-index: 1;
     }
     .photo {
@@ -76,9 +76,9 @@
       min-height: 80px;
       object-fit: cover;
       border-radius: 2vw;
-      box-shadow: 0 0 8px rgba(0,0,0,0.5);
-      border: 2px solid white;
-      filter: brightness(1.05);
+      box-shadow: 0 0 15px rgba(255, 0, 0, 0.5);
+      border: 3px solid #ff69b4;
+      filter: brightness(1.1) saturate(1.2);
       z-index: 3;
     }
     @keyframes float {
@@ -132,35 +132,32 @@
       text-align: center;
       padding: 20px;
     }
+    .start-overlay h2 {
+      font-size: 8vw;
+      margin-bottom: 4vw;
+      text-shadow: 0 0 10px rgba(255, 0, 0, 0.8);
+      color: #ffffff;
+    }
+    .start-overlay p {
+      font-size: 5vw;
+      margin-bottom: 6vw;
+    }
     .start-button {
       margin-top: 20px;
-      padding: 15px 30px;
-      background: rgba(255,255,255,0.2);
-      border: 2px solid white;
+      padding: 4vw 8vw;
+      background: linear-gradient(45deg, #ff3366, #ff3366);
+      border: none;
       border-radius: 50px;
       color: white;
-      font-size: 1.2rem;
+      font-size: 5vw;
+      font-weight: bold;
       cursor: pointer;
-      backdrop-filter: blur(5px);
-      -webkit-backdrop-filter: blur(5px);
+      box-shadow: 0 0 15px rgba(255, 51, 102, 0.7);
       transition: all 0.3s;
     }
     .start-button:active {
       transform: scale(0.95);
-      background: rgba(255,255,255,0.3);
-    }
-    /* Mensaje para interacción de audio en móviles */
-    .audio-message {
-      position: fixed;
-      bottom: 15vh;
-      left: 0;
-      width: 100%;
-      text-align: center;
-      color: white;
-      background: rgba(0,0,0,0.7);
-      padding: 10px;
-      z-index: 1001;
-      display: none;
+      box-shadow: 0 0 10px rgba(255, 51, 102, 0.5);
     }
   </style>
 </head>
@@ -174,10 +171,6 @@
     <img src="https://cdn-icons-png.flaticon.com/512/3669/3669483.png" alt="Music control">
   </div>
 
-  <div class="audio-message" id="audioMessage">
-    Presiona el botón de música para reproducir
-  </div>
-
   <div class="start-overlay" id="startOverlay">
     <h2>Para mi niña</h2>
     <p>Toca comenzar para vivir esta experiencia especial</p>
@@ -189,7 +182,7 @@
     const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
     
     const body = document.body;
-    const phrases = ["I love you so much baby", "Te amo mi niña", "22-04-2002"];
+    const phrases = ["I love you so much baby", "Te amo mi niña", "22-04-2002", "Eres mi todo", "Mi amor eterno", "Siempre contigo"];
     const imageUrls = [
       "fotos/foto1.jpg",
       "fotos/foto2.png",
@@ -208,24 +201,8 @@
     const musicToggle = document.getElementById('musicToggle');
     const startOverlay = document.getElementById('startOverlay');
     const startButton = document.getElementById('startButton');
-    const audioMessage = document.getElementById('audioMessage');
     let isPlaying = false;
     let animationStarted = false;
-    let userInteracted = false;
-    
-    // En móviles, requerir interacción del usuario primero
-    if (isMobile) {
-      document.addEventListener('touchstart', function() {
-        if (!userInteracted) {
-          userInteracted = true;
-          // Mostrar mensaje sobre el audio
-          audioMessage.style.display = 'block';
-          setTimeout(() => {
-            audioMessage.style.display = 'none';
-          }, 3000);
-        }
-      }, { once: true });
-    }
     
     // Función para iniciar la experiencia completa
     function startExperience() {
@@ -234,16 +211,8 @@
       startOverlay.style.display = 'none';
       animationStarted = true;
       
-      // En móviles, no iniciar música automáticamente
-      if (!isMobile) {
-        startMusic();
-      } else {
-        // Mostrar mensaje sobre el audio en móviles
-        audioMessage.style.display = 'block';
-        setTimeout(() => {
-          audioMessage.style.display = 'none';
-        }, 3000);
-      }
+      // Iniciar música automáticamente
+      startMusic();
       
       // Iniciar la creación de elementos flotantes
       initFloatingElements();
@@ -263,18 +232,12 @@
         })
         .catch(error => {
           console.error("Error al reproducir música:", error);
-          // En móviles, mostrar mensaje para que el usuario active manualmente
-          if (isMobile) {
-            audioMessage.style.display = 'block';
-            setTimeout(() => {
-              audioMessage.style.display = 'none';
-            }, 3000);
-          }
         });
     }
     
     // Evento para el botón de inicio
     startButton.addEventListener('click', startExperience);
+    startButton.addEventListener('touchstart', startExperience, {passive: true});
     
     // Evento para el botón de música
     musicToggle.addEventListener('click', (e) => {
@@ -299,8 +262,8 @@
     // Inicializar elementos flotantes
     function initFloatingElements() {
       // Ajustar cantidad de elementos para móviles - MÁS ELEMENTOS
-      const elementsPerInterval = isMobile ? 2 : 3; // Aumentado a 2 en móviles
-      const intervalTime = isMobile ? 1500 : 1000;  // Reducido el tiempo entre creaciones
+      const elementsPerInterval = isMobile ? 3 : 3;
+      const intervalTime = isMobile ? 1200 : 1000;
 
       let currentPhotoIndex = 0;
       
@@ -382,13 +345,10 @@
     }, { passive: false });
 
     // Para iOS - permitir reproducción de audio después de interacción del usuario
-    document.body.addEventListener('touchstart', function() {
-      if (!userInteracted) {
-        userInteracted = true;
-        // Intentar reproducir música si ya se inició la experiencia
-        if (animationStarted && !isPlaying) {
-          startMusic();
-        }
+    document.addEventListener('touchstart', function() {
+      if (!animationStarted) return;
+      if (!isPlaying) {
+        startMusic();
       }
     }, { once: true });
   </script>
